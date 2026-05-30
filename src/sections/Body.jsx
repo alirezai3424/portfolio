@@ -1,4 +1,9 @@
 import React from "react";
+import Button from "../components/Button";
+import { ArrowRight } from "lucide-react";
+import AnimatedBorderButton from "../components/AnimatedBorderButton";
+import { FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaTwitter } from "react-icons/fa6";
 
 function Body() {
   return (
@@ -31,8 +36,8 @@ function Body() {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2x gap-12 items-center">
+      <div className="container mx-auto px-4 pt-32 pb-20 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="space-y-8">
             <div className="animate-fade-in">
@@ -42,7 +47,7 @@ function Body() {
               </span>
             </div>
             {/* Headline */}
-            <div className="space-y-4">
+            <div className="space-y-2">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animatin-delay-100">
                 Crafting <span className="text-primary glow-text">digital</span>
                 <br />
@@ -52,14 +57,58 @@ function Body() {
                   precision.
                 </span>
               </h1>
-              <p className="text-lg text-gray-300 max-w-lg animate-fade-in animation-delay-200">
-                Hi, I am Ali Mohammad Rezaie - a full-stack web develper specialinzing in 
-                React, Express, Nodejs and TypeScript. I build scalable, perfomate web 
-                applications that grow your bussines and your user love to use your application. 
+              <p className="text-lg text-gray-400 max-w-lg animate-fade-in animation-delay-200">
+                Hi, I am Ali Mohammad Rezaie - a full-stack web developer
+                specializing in React, Express, Nodejs and TypeScript. I build
+                scalable, perfomate web applications that grow your bussines and
+                your user love to use your application.
               </p>
+            </div>
+
+            {/* Contact me and Download CV Buttons  */}
+
+            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
+              <Button size="lg">
+                Contact Me
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+              <AnimatedBorderButton />
+            </div>
+            {/* Social Links Icons */}
+            <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
+              <span className="text-sm text-gray-400">Follow me:</span>
+              {[
+                { icon: FaGithub, href: "#" },
+                { icon: FaLinkedin, href: "#" },
+                { icon: FaTwitter, href: "#" },
+              ].map((social, idx) => (
+                <a
+                  href={social.href}
+                  key={idx}
+                  className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
+                >
+                  {<social.icon className="w-4 h-4" />}
+                </a>
+              ))}
             </div>
           </div>
           {/* Right Column - Profile Image */}
+          <div className="relative animate-fade-in animation-delay-300">
+            {/* Profile Image*/}
+            <div className="relative max-w-md mx-auto">
+              <div
+                className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/30 via-transparent 
+                to-primary/10 blur-2xl animate-pulse"
+              />
+              <div className="relative glass rounded-3xl p-2 glow-border">
+                <img
+                  src="./profile.png"
+                  alt="Ali Mohammad"
+                  className="w-full aspect-[4/5] object-cover rounded-2xl"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

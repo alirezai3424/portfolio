@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Button from "../components/Button";
+import { MenuIcon } from "lucide-react";
 const navLinks = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
@@ -45,7 +46,13 @@ function Navbar() {
           onClick={() => setIsMenuOpen((prev) => !prev)}
           className="md:hidden p-2 cursor-pointer"
         >
-          {isMenuOpen ? "X" : <a className="text-lg">":"</a>}
+          {isMenuOpen ? (
+            "X"
+          ) : (
+            <a className="text-lg">
+              <MenuIcon />
+            </a>
+          )}
         </button>
       </nav>
 
